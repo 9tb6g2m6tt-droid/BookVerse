@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Reader | BookVerse</title>
+
+    <link rel="stylesheet" href="../css/mood-reader-page.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Choose Your Mood</h1>
+
+        <p>
+            What kind of story are you looking for today?
+        </p>
+
+        <div class="moods">
+
+            <button class="mood" data-mood="dark">
+                🕯️ Dark Academia
+            </button>
+
+            <button class="mood" data-mood="romance">
+                🥀 Tragic Romance
+            </button>
+
+            <button class="mood" data-mood="enemies">
+                🔥 Enemies to Lovers
+            </button>
+
+            <button class="mood" data-mood="gothic">
+                🌙 Gothic Fantasy
+            </button>
+
+            <button class="mood" data-mood="sad">
+                🌧️ Melancholic
+            </button>
+
+            <button class="mood" data-mood="secret">
+                📜 Secret Societies
+            </button>
+
+        </div>
+
+        <div class="ai-section">
+
+            <h2>✨ AI Book Finder</h2>
+
+            <p>
+                Tell us about your perfect book.
+            </p>
+
+            <textarea
+                id="prompt"
+                placeholder="Example: Dark academia fantasy with a morally grey love interest and slow burn romance..."
+            ></textarea>
+
+            <button id="generateBtn">
+                Generate Recommendations
+            </button>
+
+        </div>
+
+        <div id="results" class="results">
+
+            <h2>📚 Recommendations</h2>
+
+            <p>
+                Choose a mood or ask BookVerse AI for personalized recommendations.
+            </p>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="../js/mood-reader-page.js"></script>
+
+</body>
+
+</html>
