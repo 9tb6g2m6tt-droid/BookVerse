@@ -1,0 +1,577 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+/* ==================================================================
+   BookVerse base styles
+   Shared by every page. Load this file first, then the page's own file.
+
+   Every colour lives in a variable. A theme is a block that overrides
+   those variables, picked with data-theme on the <html> tag.
+   To add one, see the note at the top of js/themes.js.
+================================================================== */
+
+/* ---------- Theme: Snowfall (default) ---------- */
+:root,
+[data-theme="snowfall"]{
+    --font-body: 'Cormorant Garamond', Georgia, serif;
+    --font-label: 'Cinzel', 'Cormorant Garamond', serif;
+
+    --bg: #0E1218;
+    --surface: #161C25;
+    --surface-raised: #1C2430;
+    --tile-bg: rgba(22,28,37,.65);
+    --nav-bg: rgba(14,18,24,.62);
+
+    --text: #EAE6DC;
+    --text-soft: rgba(234,230,220,.72);
+    --gold: #B59A6A;
+    --gold-hover: #E3C27D;
+    --gold-muted: rgba(159,179,200,.7);
+    --on-gold: #0E1218;
+
+    --candle: #E3C27D;
+    --ember: #C9743A;
+    --frost: #9FB3C8;
+
+    --border: rgba(159,179,200,.25);
+    --border-soft: rgba(159,179,200,.12);
+    --glow: rgba(227,194,125,.18);
+    --track: rgba(159,179,200,.18);
+
+    --candle-glow: rgba(235,170,90,.26);
+    --frost-edge: rgba(159,179,200,.22);
+
+    --hero-overlay-top: rgba(8,12,18,.65);
+    --hero-overlay-bottom: rgba(8,12,18,.82);
+    --hero-image: url("../assets/images/library.jpg");
+}
+
+/* ---------- Theme: Dark Academia (autumn study) ---------- */
+[data-theme="dark-academia"]{
+    --bg: #181512;
+    --surface: #241f1b;
+    --surface-raised: #2a241f;
+    --tile-bg: rgba(36,31,27,.7);
+    --nav-bg: rgba(24,21,18,.66);
+
+    --text: #E8DDC8;
+    --text-soft: rgba(232,221,200,.72);
+    --gold: #B59A6A;
+    --gold-hover: #c7ab76;
+    --gold-muted: rgba(181,154,106,.6);
+    --on-gold: #181512;
+
+    --candle: #D9B36C;
+    --ember: #C9743A;
+    --frost: #8E9AA8;
+
+    --border: rgba(181,154,106,.2);
+    --border-soft: rgba(181,154,106,.1);
+    --glow: rgba(181,154,106,.15);
+    --track: rgba(181,154,106,.15);
+
+    --candle-glow: rgba(220,150,70,.24);
+    --frost-edge: transparent;
+
+    --hero-overlay-top: rgba(0,0,0,.6);
+    --hero-overlay-bottom: rgba(0,0,0,.7);
+}
+
+/* ---------- Theme: Christmas (cosy fireside holiday) ---------- */
+[data-theme="christmas"]{
+    --bg: #0F1F1A;
+    --surface: #16302A;
+    --surface-raised: #1B3A32;
+    --tile-bg: rgba(22,48,42,.72);
+    --nav-bg: rgba(15,31,26,.7);
+
+    --text: #F3EBD9;
+    --text-soft: rgba(243,235,217,.74);
+    --gold: #D4B06A;
+    --gold-hover: #E8C784;
+    --gold-muted: rgba(212,176,106,.7);
+    --on-gold: #0F1F1A;
+
+    --candle: #F0CF86;
+    --ember: #D9653B;
+    --frost: #C9D6CF;
+    --holly: #A3263A;
+
+    --border: rgba(212,176,106,.24);
+    --border-soft: rgba(212,176,106,.12);
+    --glow: rgba(240,207,134,.18);
+    --track: rgba(243,235,217,.12);
+
+    --candle-glow: rgba(240,150,80,.28);
+    --frost-edge: rgba(201,214,207,.12);
+
+    --hero-overlay-top: rgba(10,22,18,.62);
+    --hero-overlay-bottom: rgba(40,10,14,.72);
+}
+
+/* ---------- Time of day (set by js/theme-init.js) ---------- */
+:root{
+    --glow-strength: .55;
+    --vignette: .3;
+}
+
+[data-time="night"]{
+    --glow-strength: .95;
+    --vignette: .55;
+}
+
+/* ---------- Reset and page basics ---------- */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+:focus-visible{
+    outline: 2px solid var(--candle);
+    outline-offset: 3px;
+}
+
+/* ---------- Atmosphere layers ---------- */
+
+/* soft dark edges, like a room lit by one candle */
+body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,var(--vignette)) 100%);
+}
+
+.candle-glow{
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 560px;
+    height: 560px;
+    margin: -280px 0 0 -280px;
+    z-index: 4;
+    pointer-events: none;
+    opacity: var(--glow-strength);
+    will-change: transform;
+}
+
+.candle-glow::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--candle-glow) 0%, transparent 65%);
+    animation: flicker 4.2s ease-in-out infinite;
+}
+
+.fx-canvas{
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* ---------- Candle (drawn with CSS) ---------- */
+.candle{
+    --u: 1px;
+    position: relative;
+    width: calc(26 * var(--u));
+    height: calc(70 * var(--u));
+    margin: 0 auto;
+}
+
+.candle.small{
+    --u: .6px;
+}
+
+.candle .wax{
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: calc(46 * var(--u));
+    border-radius: calc(4 * var(--u)) calc(4 * var(--u)) calc(3 * var(--u)) calc(3 * var(--u));
+    background: linear-gradient(90deg, #cfc3a8, #f0e8d4 50%, #cfc3a8);
+}
+
+.candle .wick{
+    position: absolute;
+    left: calc(12 * var(--u));
+    bottom: calc(46 * var(--u));
+    width: calc(2 * var(--u));
+    height: calc(8 * var(--u));
+    background: #2a2018;
+}
+
+.candle .flame{
+    position: absolute;
+    left: calc(8 * var(--u));
+    bottom: calc(52 * var(--u));
+    width: calc(10 * var(--u));
+    height: calc(20 * var(--u));
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: radial-gradient(circle at 50% 70%, #fff6d6 0%, #ffd27a 45%, var(--ember) 80%, transparent 100%);
+    box-shadow: 0 0 calc(18 * var(--u)) calc(8 * var(--u)) var(--candle-glow);
+    transform-origin: 50% 90%;
+    animation: flame 1.4s ease-in-out infinite alternate;
+}
+
+/* ---------- Shared button ---------- */
+.btn{
+    display: inline-block;
+    background: var(--gold);
+    color: var(--on-gold);
+    text-decoration: none;
+    padding: 15px 35px;
+    border-radius: 50px;
+    transition: .3s;
+    font-weight: bold;
+    letter-spacing: .5px;
+}
+
+.btn:hover{
+    transform: translateY(-4px);
+    background: var(--gold-hover);
+    box-shadow: 0 0 28px var(--candle-glow);
+}
+
+/* ---------- Navbar ---------- */
+.navbar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: var(--nav-bg);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    backdrop-filter: blur(14px) saturate(120%);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar-inner{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 5%;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-brand{
+    font-family: var(--font-label);
+    font-size: .95rem;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-links{
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-left: auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.nav-links::-webkit-scrollbar{
+    display: none;
+}
+
+.nav-link{
+    font-family: var(--font-label);
+    font-size: .72rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    text-decoration: none;
+    padding: 6px 0;
+    border-bottom: 1px solid transparent;
+    transition: .25s;
+    white-space: nowrap;
+}
+
+a.nav-link:hover{
+    color: var(--gold-hover);
+    border-bottom-color: var(--gold);
+}
+
+.nav-link[aria-current="page"]{
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+}
+
+.nav-link.is-soon{
+    opacity: .45;
+    cursor: default;
+}
+
+.nav-link.is-soon em{
+    font-style: normal;
+    font-size: .55rem;
+    letter-spacing: 1.5px;
+    margin-left: 6px;
+    padding: 2px 6px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    vertical-align: middle;
+}
+
+/* ---------- String lights (Christmas theme only) ---------- */
+.string-lights{
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 22px;
+    display: none;
+    justify-content: space-around;
+    padding: 0 2%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* the wire the bulbs hang from */
+.string-lights::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -10px;
+    height: 20px;
+    border-bottom: 1px solid rgba(0,0,0,.55);
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+.bulb{
+    position: relative;
+    top: 4px;
+    width: 7px;
+    height: 11px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    background: var(--bulb);
+    box-shadow: 0 0 8px 2px var(--bulb);
+    animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.bulb::before{
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: -3px;
+    width: 5px;
+    height: 4px;
+    border-radius: 1px;
+    background: #2b2b2b;
+}
+
+.bulb:nth-child(4n+1){ --bulb: #E8C46A; }
+.bulb:nth-child(4n+2){ --bulb: #D9394E; animation-delay: .6s; }
+.bulb:nth-child(4n+3){ --bulb: #5FB98A; animation-delay: 1.2s; }
+.bulb:nth-child(4n+4){ --bulb: #F3EBD9; animation-delay: 1.8s; }
+.bulb:nth-child(odd){ top: 7px; }
+
+[data-lights="on"] .string-lights{
+    display: flex;
+}
+
+@keyframes twinkle{
+    0%, 100% { opacity: 1; }
+    50%      { opacity: .45; box-shadow: 0 0 3px 0 var(--bulb); }
+}
+
+/* ---------- Theme picker ---------- */
+.theme-picker{
+    position: relative;
+}
+
+.theme-toggle{
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: .25s;
+}
+
+.theme-toggle:hover,
+.theme-toggle[aria-expanded="true"]{
+    border-color: var(--gold);
+    color: var(--gold-hover);
+    box-shadow: 0 0 16px var(--glow);
+}
+
+.theme-menu{
+    position: absolute;
+    right: 0;
+    top: calc(100% + 12px);
+    width: min(270px, 88vw);
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.45);
+}
+
+.theme-menu[hidden]{
+    display: none;
+}
+
+.theme-menu-title{
+    margin: 4px 8px 8px;
+    font-family: var(--font-label);
+    font-size: .65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--gold-muted);
+}
+
+.theme-option{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    color: var(--text);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.theme-option:hover{
+    background: var(--surface-raised);
+}
+
+.theme-option[aria-pressed="true"]{
+    border-color: var(--gold);
+    background: var(--surface-raised);
+}
+
+.theme-swatch{
+    display: flex;
+    flex-shrink: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.theme-swatch span{
+    display: block;
+    width: 14px;
+    height: 28px;
+}
+
+.theme-text{
+    display: flex;
+    flex-direction: column;
+}
+
+.theme-text strong{
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.theme-text small{
+    font-size: .85rem;
+    color: var(--text-soft);
+}
+
+@media (max-width: 720px){
+    .navbar-inner{
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        padding: 10px 5%;
+    }
+
+    .nav-brand{
+        flex: 1;
+    }
+
+    .nav-links{
+        order: 3;
+        width: 100%;
+        margin-left: 0;
+        gap: 18px;
+    }
+}
+
+@media (max-width: 480px){
+    .nav-links{
+        gap: 13px;
+    }
+
+    .nav-link{
+        font-size: .6rem;
+        letter-spacing: 1.5px;
+    }
+
+    .nav-link.is-soon em{
+        display: none;
+    }
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar{
+    width: 10px;
+}
+
+::-webkit-scrollbar-track{
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb{
+    background: var(--gold);
+    border-radius: 10px;
+}
+
+/* ---------- Motion ---------- */
+@keyframes flame{
+    0%   { transform: scale(1, 1) rotate(-1.5deg); }
+    25%  { transform: scale(1.05, .95) rotate(1deg); }
+    50%  { transform: scale(.95, 1.06) rotate(-1deg); }
+    75%  { transform: scale(1.04, .97) rotate(1.5deg); }
+    100% { transform: scale(.98, 1.03) rotate(-.5deg); }
+}
+
+@keyframes flicker{
+    0%, 100% { opacity: .85; transform: scale(1); }
+    30%      { opacity: 1;   transform: scale(1.04); }
+    55%      { opacity: .78; transform: scale(.98); }
+    80%      { opacity: .95; transform: scale(1.02); }
+}
+
+@keyframes fadeUp{
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce){
+    *,
+    *::before,
+    *::after{
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

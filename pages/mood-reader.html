@@ -1,17 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="snowfall">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mood Reader | BookVerse</title>
 
+    <!-- Applies the saved theme before the page paints (no flash) -->
+    <script src="../js/theme-init.js"></script>
+
+    <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/mood-reader-page.css">
 </head>
 
 <body>
 
-    <div class="container">
+    <main class="container">
 
         <h1>Choose Your Mood</h1>
 
@@ -21,33 +25,45 @@
 
         <div class="moods">
 
-            <button class="mood" data-mood="dark">
-                🕯️ Dark Academia
+            <button class="mood" data-mood="dark" type="button">
+                <span class="mood-icon" aria-hidden="true">🕯️</span>
+                <span class="mood-name">Dark Academia</span>
+                <span class="mood-tag">Candlelit lecture halls and dangerous obsessions</span>
             </button>
 
-            <button class="mood" data-mood="romance">
-                🥀 Tragic Romance
+            <button class="mood" data-mood="romance" type="button">
+                <span class="mood-icon" aria-hidden="true">🥀</span>
+                <span class="mood-name">Tragic Romance</span>
+                <span class="mood-tag">Love stories that are beautiful and break you</span>
             </button>
 
-            <button class="mood" data-mood="enemies">
-                🔥 Enemies to Lovers
+            <button class="mood" data-mood="enemies" type="button">
+                <span class="mood-icon" aria-hidden="true">🔥</span>
+                <span class="mood-name">Enemies to Lovers</span>
+                <span class="mood-tag">Sharp words, slow burns and sparks</span>
             </button>
 
-            <button class="mood" data-mood="gothic">
-                🌙 Gothic Fantasy
+            <button class="mood" data-mood="gothic" type="button">
+                <span class="mood-icon" aria-hidden="true">🌙</span>
+                <span class="mood-name">Gothic Fantasy</span>
+                <span class="mood-tag">Crumbling manors, curses and moonlit magic</span>
             </button>
 
-            <button class="mood" data-mood="sad">
-                🌧️ Melancholic
+            <button class="mood" data-mood="sad" type="button">
+                <span class="mood-icon" aria-hidden="true">🌧️</span>
+                <span class="mood-name">Melancholic</span>
+                <span class="mood-tag">Quiet, rainy-window stories with heart</span>
             </button>
 
-            <button class="mood" data-mood="secret">
-                📜 Secret Societies
+            <button class="mood" data-mood="secret" type="button">
+                <span class="mood-icon" aria-hidden="true">📜</span>
+                <span class="mood-name">Secret Societies</span>
+                <span class="mood-tag">Hidden circles, forbidden knowledge and tested loyalty</span>
             </button>
 
         </div>
 
-        <div class="ai-section">
+        <section class="ai-section" id="ai-finder">
 
             <h2>✨ AI Book Finder</h2>
 
@@ -55,18 +71,28 @@
                 Tell us about your perfect book.
             </p>
 
+            <div class="prompt-chips" role="group" aria-label="Example descriptions">
+                <button type="button" class="chip">Dark academia fantasy with a morally grey love interest</button>
+                <button type="button" class="chip">Autumn vibes, slow burn romance, beautiful prose</button>
+                <button type="button" class="chip">Secret society, gothic atmosphere and tragic ending</button>
+            </div>
+
             <textarea
                 id="prompt"
+                maxlength="500"
+                aria-label="Describe your perfect book"
                 placeholder="Example: Dark academia fantasy with a morally grey love interest and slow burn romance..."
             ></textarea>
 
-            <button id="generateBtn">
+            <div class="prompt-meta" id="charCount">0 / 500</div>
+
+            <button id="generateBtn" type="button">
                 Generate Recommendations
             </button>
 
-        </div>
+        </section>
 
-        <div id="results" class="results">
+        <section id="results" class="results" aria-live="polite">
 
             <h2>📚 Recommendations</h2>
 
@@ -74,10 +100,11 @@
                 Choose a mood or ask BookVerse AI for personalized recommendations.
             </p>
 
-        </div>
+        </section>
 
-    </div>
+    </main>
 
+    <script type="module" src="../js/site.js"></script>
     <script type="module" src="../js/mood-reader-page.js"></script>
 
 </body>

@@ -1,16 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="snowfall">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>BookVerse</title>
 
+    <!-- Applies the saved theme before the page paints (no flash) -->
+    <script src="js/theme-init.js"></script>
+
+    <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
     <section class="hero">
+
+        <div class="candle" aria-hidden="true">
+            <div class="flame"></div>
+            <div class="wick"></div>
+            <div class="wax"></div>
+        </div>
 
         <div class="logo">
             BOOKVERSE
@@ -22,12 +32,14 @@
             Track your reading journey, discover memorable
             characters and find books matching your mood.
         </p>
+
         <a href="pages/mood-reader.html" class="btn">
-            Enter The Library
+            Step Inside
         </a>
 
     </section>
 
+    <script type="module" src="js/site.js"></script>
     <script src="js/script.js"></script>
 
 </body>
